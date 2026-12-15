@@ -1,0 +1,47 @@
+# `@ng-pi/navigation` Reference
+
+## Anchor (`@ng-pi/navigation/anchor`)
+
+- **Class**: `PiAnchor` (`pi-anchor`)
+- **Inputs**: `items` (`readonly IPiAnchorItem[]`), `activeKey` (`model<string>('')`), `offsetTop` (`number`, default `80`), `direction` (`'vertical' | 'horizontal'`), `variant` (`'line' | 'pill' | 'dot'`), `animated` (default `true`), `ariaLabel`
+- **Outputs**: `itemClick` (`IPiAnchorItem`)
+
+## Breadcrumb (`@ng-pi/navigation/breadcrumb`)
+
+- `BreadcrumbComponent` (`pi-breadcrumb`):
+  - **Inputs**: `items` (`ReadonlyArray<IBreadcrumbItem>`), `separator` (`'/' | 'chevron' | string`), `maxItems`, `ariaLabel`, `expandAriaLabel`
+  - **Outputs**: `itemClick` (`IBreadcrumbItem`)
+- `BreadcrumbItemComponent` (`pi-breadcrumb-item`):
+  - **Inputs**: `label`, `href`, `routerLink`, `icon`, `active`, `disabled`
+  - **Outputs**: `itemClick` (`MouseEvent`)
+
+## Dropdown (`@ng-pi/navigation/dropdown`)
+
+- **Class**: `PiDropdown` (`pi-dropdown`)
+- **Inputs**: `items` (`readonly IPiDropdownItem[]`), `placement` (`PI_OVERLAY_PLACEMENT`, default `'bottom-start'`), `open` (`model<boolean>(false)`)
+- **Outputs**: `itemSelect` (`IPiDropdownItem`)
+
+## Float Button (`@ng-pi/navigation/float-button`)
+
+- `FloatButtonComponent` (`pi-float-button`):
+  - **Inputs**: `icon`, `type` (`'default' | 'primary' | 'sweet'`), `shape` (`'circle' | 'square'`), `size` (`'md' | 'sm'`), `tooltip`, `tooltipAlwaysOpen`, `ariaLabel`, `badge` (`number | boolean`), `backTop` (`boolean | number`), `backTopTarget` (`HTMLElement | null`), `floating`, `disabled`, aria labels
+  - **Outputs**: `clicked` (`MouseEvent`)
+- `FloatButtonGroupComponent` (`pi-float-button-group`):
+  - **Inputs**: `open` (`model<boolean>(false)`), `trigger` (`'click' | 'hover'`), `icon` (`'plus'`), `closeIcon` (`'x'`), `type` (`'primary'`), `shape`, `size`, `tooltip`, `closeTooltip`, `tooltipAlwaysOpen`, `floating`, aria labels
+
+## Menu (`@ng-pi/navigation/menu`)
+
+- **Class**: `PiMenu` (`pi-menu`)
+- **Inputs**: `items` (`readonly IPiMenuItem[]`), `mode` (`'vertical' | 'horizontal'`), `collapsed` (`boolean`), `selectedKey` (`model<string>('')`), `ariaLabel`
+- **Outputs**: `itemSelect` (`IPiMenuItem`)
+
+## Page Header (`@ng-pi/navigation/page-header`)
+
+- **Class**: `PageHeaderComponent` (`pi-page-header`)
+- **Inputs**: `title`, `subTitle`, `showBack` (`boolean`), `backAriaLabel`, `bordered` (default `true`)
+- **Outputs**: `backClick` (`void`)
+
+## Tabs (`@ng-pi/navigation/tabs`)
+
+- `PiTabs` (`pi-tabs`): `activeKey` (`model<string>('')`), `type` (`'line' | 'card'`), `orientation` (`'horizontal' | 'vertical'`), `size` (`'sm' | 'md' | 'lg'`), `animated` (default `true`)
+- `PiTabPane` (`pi-tab-pane`): `key` (required), `label` (required), `icon`, `badge`, `disabled`
