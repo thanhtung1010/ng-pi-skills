@@ -35,11 +35,15 @@
 
 - `PiSegmented` (`pi-segmented`): `options` (`readonly IPiSegmentedOption[]`), `value` (`model<string>('')`), `size` (`'sm' | 'md' | 'lg'`), `block`, `disabled`, `animated` (`true`)
 
+## Statistic (`@ng-pi/data-display/statistic`)
+
+- `PiStatistic` (`pi-statistic`): `title`, `value` (`string | number | null`), `prefix`, `suffix`, `precision`, `groupSeparator` (`','`), `loading`
+
 ## Table (`@ng-pi/data-display/table`)
 
-- `PiTable` (`pi-table`):
-  - **Inputs**: `columns` (`readonly IPiTableColumn[]`: `{ key, title, sortable?, width?, fixed?: 'left' | 'right' }`), `data` (`readonly Record<string, unknown>[]`), `rowKey` (`'id'`), `selectable`, `selectedKeys` (`model<readonly string[]>([])`), `loading`, `emptyText`, `totalPrefixText`, `totalSuffixText`, `page` (`model<number>(1)`), `pageSize` (`model<number>(10)`), `showPagination` (`true`), `sort`, `multiSort`, `sortState` (`model<readonly IPiTableSort[]>([])`)
-  - **Outputs**: `sortChange` (`readonly IPiTableSort[]`)
+- `PiTable` (`pi-table`) + template directives `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`):
+  - **Inputs**: `columns` (`readonly IPiTableColumn[]`: `{ key, title, sortable?, width?, fixed?: 'left' | 'right' }`), `data` (`readonly Record<string, unknown>[]`), `rowKey` (`'id'`), `selectable`, `selectedKeys` (`model<readonly string[]>([])`), `loading`, `serverSide`, `total`, `expandable`, `expandedKeys` (`model<readonly string[]>([])`), `stickyHeader`, `filters` (`model<IPiTableFilterState>({})`), `emptyText`, `totalPrefixText`, `totalSuffixText`, `page` (`model<number>(1)`), `pageSize` (`model<number>(10)`), `showPagination` (`true`), `sort`, `multiSort`, `sortState` (`model<readonly IPiTableSort[]>([])`)
+  - **Outputs**: `sortChange` (`readonly IPiTableSort[]`), `paginationChange` (`IPiTablePageEvent`), `filterChange` (`IPiTableFilterState`), `rowClick` (`Record<string, unknown>`)
 
 ## Tag (`@ng-pi/data-display/tag`)
 
@@ -52,6 +56,7 @@
 ## Tooltip (`@ng-pi/data-display/tooltip`)
 
 - `PiTooltip` (`pi-tooltip`): `text`, `placement` (`PI_OVERLAY_PLACEMENT`, default `'top'`)
+- `PiTooltipDirective` (`[piTooltip]`): `piTooltip`, `piTooltipPlacement` (`PI_OVERLAY_PLACEMENT`, default `'top'`) — attaches `aria-describedby`, `Escape` dismissal, and hoverable tooltip panel (WCAG 1.4.13) directly to host elements.
 
 ## Tree & Tree SVG
 

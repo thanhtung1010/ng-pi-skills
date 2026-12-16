@@ -1,11 +1,12 @@
 # `@ng-pi/data-entry` Reference
 
-All form controls implement `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and use signal `model()` / `input()`.
+All form controls implement both `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`), using signal `model()` / `input()` and unified `sm` (`32px`), `md` (`36px`, default), `lg` (`40px`) heights.
 
 ## Form & Form Field (`@ng-pi/data-entry/form`)
 
 - `PiForm` (`pi-form`): `layout` (`'vertical' | 'horizontal'`), `labelWidth` (`'140px'`); outputs `submitted`, `resetForm`.
 - `PiFormFieldComponent` (alias `PiFormField`, `pi-form-field`):
+  - Auto-wires unique `controlId` to `<label [for]>`, `aria-describedby` (error/hint IDs), and `aria-invalid` onto the projected control, and propagates `.pi-form-field--invalid` styling automatically.
   - **Inputs**: `label`, `required` (`boolean | undefined`, auto-detected from `Validators.required`), `hint`, `error`, `errorMessages` (`Partial<IPiFormErrorMessages>`), `forId`
   - **Slot directives**: `[piLabel]` (`PiFormFieldLabelDirective`), `[piHint]` (`PiFormFieldHintDirective`), `[piError]` (`PiFormFieldErrorDirective`), `[piFormFieldControl]` (`PiFormFieldControlDirective`)
 
@@ -51,24 +52,37 @@ All form controls implement `ControlValueAccessor` (compatible with `ReactiveFor
 
 ## Select (`@ng-pi/data-entry/select`)
 
-- **Class**: `PiSelect` (`pi-select`, `ControlValueAccessor`)
-- **Inputs**: `options` (`readonly IPiSelectOption[]`), `value` (`model<string | readonly string[] | null>(null)`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`, `size` (`'sm' | 'md' | 'lg'`, default `'lg'`), `multiple`, `searchable`, `clearable`, `disabled`, `invalid`
+- **Class**: `PiSelect` (`pi-select`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `options` (`readonly IPiSelectOption[]` with optional `group`), `value` (`model`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `multiple`, `searchable`, `clearable`, `loading`, `optionTemplate`, `tagTemplate`, `status`, `disabled`, `invalid`
+- **Outputs**: `searchChange`, `touch`
 
 ## Date Picker (`@ng-pi/data-entry/date-picker`)
 
-- **Class**: `PiDatePicker` (`pi-date-picker`, `ControlValueAccessor`)
-- **Inputs**: `mode` (`'single' | 'range'`), `value` (`model<string | IPiDateRange | null>(null)`), `placeholder`, `format` (`'YYYY-MM-DD'`), `allowInput` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'lg'`), `disabled`, `weekdays`, `months`, aria labels
+- **Class**: `PiDatePicker` (`pi-date-picker`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `mode` (`'single' | 'range'`), `value` (`model`), `placeholder`, `format` (`'YYYY-MM-DD'`), `allowInput` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets` (`readonly IPiDatePreset[]`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `weekdays`, `months`, aria labels
 
 ## Time Picker (`@ng-pi/data-entry/time-picker`)
 
-- **Class**: `PiTimePicker` (`pi-time-picker`, `ControlValueAccessor`)
-- **Inputs**: `value` (`model<string | null>(null)`), `placeholder`, `use12Hours`, `allowInput` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'lg'`), `disabled`, `nowText`, `okText`, `toggleAriaLabel`
+- **Class**: `PiTimePicker` (`pi-time-picker`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `value` (`model<string | null>(null)`), `placeholder`, `use12Hours`, `allowInput` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `nowText`, `okText`, `toggleAriaLabel`
 
 ## Upload (`@ng-pi/data-entry/upload`)
 
-- **Class**: `PiUpload` (`upload, pi-upload`, `ControlValueAccessor`)
-- **Inputs**: `files` (`model<readonly IPiUploadFile[]>([])`), `mode` (`'button' | 'dropzone'`), `accept`, `multiple`, `maxSize`, `maxCount`, `disabled`, `directory`, `listType` (`'text' | 'picture' | 'picture-card'`), `showUploadList` (`true`), `beforeUpload`, `customRequest`, text/aria labels
-- **Outputs**: `preview`, `remove`, `fileRemove` (`IPiUploadFile`)
+- **Class**: `PiUpload` (`upload, pi-upload`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `files` (`model`), `value` (`model`), `mode` (`'button' | 'dropzone'`), `accept`, `multiple`, `maxSize`, `maxCount`, `status`, `invalid`, `disabled`, `directory`, `listType` (`'text' | 'picture' | 'picture-card'`), `showUploadList` (`true`), `beforeUpload`, `customRequest`, text/aria labels
+- **Outputs**: `preview`, `remove`, `fileRemove` (`IPiUploadFile`), `touch`
+
+## Slider (`@ng-pi/data-entry/slider`)
+
+- **Class**: `PiSlider` (`pi-slider`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `value` (`model<number | readonly [number, number]>(0)`), `min` (`0`), `max` (`100`), `step` (`1`), `range` (`false`), `marks` (`readonly IPiSliderMark[]`), `showTooltip` (`true`), `status`, `invalid`, `disabled`, `required`
+- **Outputs**: `touch`
+
+## Autocomplete (`@ng-pi/data-entry/autocomplete`)
+
+- **Class**: `PiAutocomplete` (`pi-autocomplete`, `ControlValueAccessor` + `FormValueControl`)
+- **Inputs**: `value` (`model<string>('')`), `options` (`readonly (string | IPiAutocompleteOption)[]`), `filterOptions` (`true`), `loading`, `clearable`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `optionTemplate`
+- **Outputs**: `searchChange`, `optionSelected`, `touch`
 
 ## Steps (`@ng-pi/data-entry/steps`)
 

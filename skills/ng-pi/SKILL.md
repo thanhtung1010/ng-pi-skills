@@ -19,14 +19,14 @@ Always install exact versions (`-E` / `--save-exact`):
 
 ```bash
 npm install -E @ng-pi/base
-# Add only the packages your app uses:
+# Add only the packages your app uses (RxJS is optional in @ng-pi/base):
 npm install -E @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback
-npm install -E @ng-pi/geo google-libphonenumber
+npm install -E @ng-pi/geo libphonenumber-js
 ```
 
 ## 2. Stylesheet Imports & Dark Mode
 
-Import `theme.css`, `base.css`, and only the category stylesheets your app uses in `src/styles.css`:
+Import `theme.css`, `base.css`, and only the category stylesheets (or per-component CSS files like `@ng-pi/data-entry/input.css`) your app uses in `src/styles.css`:
 
 ```css
 @import "@ng-pi/base/styles/theme.css";
@@ -55,7 +55,7 @@ export const appConfig = {
 - **Control flow**: Use `@if`, `@for` (with `track`), and `@switch` — never `*ngIf` or `*ngFor`.
 - **Templates**: Keep `.ts` and `.html` separate; avoid function/getter calls in templates (use `computed()`).
 - **Selectors & Tokens**: Components use `pi-*` selectors (`button[pi-button]`, `pi-input`, `pi-table`, etc.). Override styling via `--pi-*` tokens (or unprefixed `--primary`, `--spacing`, `--radius-md` overrides), never hardcoded hex/px values.
-- **Sizing**: `4px` scale; buttons max `40px` (`sm` 32px, `md` 36px, `lg` 40px); standard inputs `40px` (`lg`).
+- **Sizing & Forms**: `4px` scale (`sm` 32px, `md` 36px, `lg` 40px; default `'md'`). All `@ng-pi` form controls implement both Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`) and `ControlValueAccessor` (Reactive/Template Forms), and `PiFormFieldComponent` auto-wires `<label for>`, `aria-describedby`, and `aria-invalid`.
 
 ## 4. Reference Guide
 
@@ -66,8 +66,8 @@ Load only the reference file(s) needed for the current task:
 | [setup-and-theme.md](./references/setup-and-theme.md) | Package matrix, CSS imports, Tailwind v4 bridge, `--pi-*` tokens, dark mode, `4px` sizing & typography scale |
 | [base.md](./references/base.md) | `PiThemeService`, `providePiTheme`, `providePiIcon`, `pi-icon`, `pi-button`, `pi-typography`, `pi-divider`, `pi-flex`, `pi-row`/`pi-col`, `pi-layout`, `pi-space`, `pi-splitter`, `pi-spin`/`pi-skeleton`/`pi-loading-bar`, `pi-result` |
 | [navigation.md](./references/navigation.md) | `pi-anchor`, `pi-breadcrumb`, `pi-dropdown`, `pi-float-button`, `pi-menu`, `pi-page-header`, `pi-tabs` |
-| [data-entry.md](./references/data-entry.md) | `pi-form`/`pi-form-field`, `pi-input`, `pi-textarea`, `pi-editor`, `pi-input-number`, `piNumberSeparator`, `pi-checkbox`, `pi-radio`, `pi-switch`, `pi-select`, `pi-date-picker`, `pi-time-picker`, `pi-upload`, `pi-steps` |
-| [data-display.md](./references/data-display.md) | `pi-avatar`, `pi-badge`, `pi-card`, `pi-collapse`, `pi-descriptions`, `pi-pagination`, `pi-popover`, `pi-segmented`, `pi-table`, `pi-tag`, `pi-timeline`, `pi-tooltip`, `pi-tree`, `pi-tree-svg` |
-| [feedback.md](./references/feedback.md) | `pi-alert`, `pi-drawer`, `pi-modal`, `PiMessageService`/`pi-message-container`, `PiNotificationService`/`pi-notification-container`, `pi-progress` |
+| [data-entry.md](./references/data-entry.md) | `pi-form`/`pi-form-field`, `pi-input`, `pi-textarea`, `pi-editor`, `pi-input-number`, `piNumberSeparator`, `pi-checkbox`, `pi-radio`, `pi-switch`, `pi-select`, `pi-date-picker`, `pi-time-picker`, `pi-upload`, `pi-slider`, `pi-autocomplete`, `pi-steps` |
+| [data-display.md](./references/data-display.md) | `pi-avatar`, `pi-badge`, `pi-card`, `pi-collapse`, `pi-descriptions`, `pi-pagination`, `pi-popover`, `pi-segmented`, `pi-statistic`, `pi-table`, `pi-tag`, `pi-timeline`, `pi-tooltip`/`[piTooltip]`, `pi-tree`, `pi-tree-svg` |
+| [feedback.md](./references/feedback.md) | `pi-alert`, `pi-drawer`/`PiDrawerService`, `pi-modal`/`PiModalService`, `PiMessageService`/`pi-message-container`, `PiNotificationService`/`pi-notification-container`, `pi-progress` |
 | [geo.md](./references/geo.md) | `providePiGeo`, `PiGeoDataService`, `pi-address`, `pi-country-select`, `pi-nationality-select`, `pi-phone-input`, `pi-vn-address-converter` |
 | [quickstart.md](./example-prompts/quickstart.md) | Copy-pasteable example prompts for scaffolding forms, tables, layouts, and geo inputs |

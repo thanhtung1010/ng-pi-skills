@@ -6,16 +6,16 @@ Always install exact versions (`npm install -E`):
 
 | Package | Peer Dependencies | Install Command |
 | --- | --- | --- |
-| `@ng-pi/base` | `@angular/core`, `@angular/common`, `rxjs` | `npm install -E @ng-pi/base` |
+| `@ng-pi/base` | `@angular/core`, `@angular/common` (`rxjs` optional) | `npm install -E @ng-pi/base` |
 | `@ng-pi/navigation` | `@ng-pi/base`, `@angular/aria` | `npm install -E @ng-pi/base @ng-pi/navigation` |
 | `@ng-pi/data-entry` | `@ng-pi/base`, `@angular/forms`, `@angular/aria` | `npm install -E @ng-pi/base @ng-pi/data-entry` |
 | `@ng-pi/data-display` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms`, `@angular/aria` | `npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/data-display` |
 | `@ng-pi/feedback` | `@ng-pi/base` | `npm install -E @ng-pi/base @ng-pi/feedback` |
-| `@ng-pi/geo` | `@ng-pi/base`, `@ng-pi/data-entry`, `google-libphonenumber` | `npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo google-libphonenumber` |
+| `@ng-pi/geo` | `@ng-pi/base`, `@ng-pi/data-entry`, `libphonenumber-js` | `npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo libphonenumber-js` |
 
 ## Stylesheet Import Order
 
-In `src/styles.css`, import `@ng-pi/base/styles/theme.css` and `base.css` first, followed by only the category stylesheets your app uses:
+In `src/styles.css`, import `@ng-pi/base/styles/theme.css` and `base.css` first, followed by only the category stylesheets your app uses—or import individual per-component CSS files (e.g. `@import "@ng-pi/data-entry/input.css";`) for minimal CSS weight:
 
 ```css
 @import "@ng-pi/base/styles/theme.css";

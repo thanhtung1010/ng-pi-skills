@@ -1,6 +1,6 @@
 # `@ng-pi/geo` Reference
 
-Requires `@ng-pi/base`, `@ng-pi/data-entry`, and `google-libphonenumber`.
+Requires `@ng-pi/base`, `@ng-pi/data-entry`, and `libphonenumber-js` (lazy-loaded via `import('libphonenumber-js/min')` on focus/input).
 
 ## Setup (`providePiGeo` & `PiGeoDataService`)
 
@@ -23,7 +23,7 @@ export const appConfig = {
 };
 ```
 
-Root `@ng-pi/geo` also exports `PI_GEO_CONFIG`, `PiGeoDataService`, `PI_COUNTRIES`, `findCountryByCode`, `sortCountriesWithPreferred`, `PI_VN_NEW_SAMPLE`, `PI_VN_OLD_SAMPLE`, `PI_VN_MAPPING_SAMPLE`, and types (`PiGeoLocale` `'en' | 'vi'`, `PiGeoStatus` `'default' | 'error' | 'warning'`, `PiCountry`, `PiPhoneValue`, `PiAddressValue`, `PiGeoConfig`, `PiVnConvertResult`, etc.).
+Root `@ng-pi/geo` also exports `PI_GEO_CONFIG`, `PiGeoDataService`, `PI_COUNTRIES`, `findCountryByCode`, `sortCountriesWithPreferred`, and types (`PiGeoLocale` `'en' | 'vi'`, `PiGeoStatus` `'default' | 'error' | 'warning'`, `PiCountry`, `PiPhoneValue`, `PiAddressValue`, `PiGeoConfig`, `PiVnConvertResult`, etc.). Sample Vietnam datasets (`PI_VN_NEW_SAMPLE`, `PI_VN_OLD_SAMPLE`, `PI_VN_MAPPING_SAMPLE`) are exported from `@ng-pi/geo/samples`.
 
 ## Country Select (`@ng-pi/geo/country-select`)
 

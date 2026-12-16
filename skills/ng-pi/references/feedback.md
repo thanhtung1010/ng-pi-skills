@@ -9,12 +9,14 @@
 ## Drawer (`@ng-pi/feedback/drawer`)
 
 - **Class**: `PiDrawer` (`pi-drawer`) + directives `[piDrawerHeader]` (`PiDrawerHeaderDirective`), `[piDrawerFooter]` (`PiDrawerFooterDirective`)
+- **Imperative Service**: `PiDrawerService` (`providedIn: 'root'`) — `open<T, D, R>(componentOrTemplate, config?)` returning `PiDrawerRef<R>` (`close(result?)`, `afterClosed`, `closed`, `result`); inject `PI_DRAWER_DATA` for `config.data`.
 - **Inputs**: `open` (`model<boolean>(false)`), `title`, `placement` (`'left' | 'right'`, default `'right'`), `width` (`'400px'`), `closable` (`true`), `maskClosable` (`true`), `headerTemplate`, `contentTemplate`, `footerTemplate`, `defaultAriaLabel`, `closeAriaLabel`
 - **Outputs**: `closed` (`void`)
 
 ## Modal (`@ng-pi/feedback/modal`)
 
 - **Class**: `PiModal` (`pi-modal`) + directives `[piModalHeader]` (`PiModalHeaderDirective`), `[piModalFooter]` (`PiModalFooterDirective`)
+- **Imperative Service**: `PiModalService` (`providedIn: 'root'`) — `open<T, D, R>(componentOrTemplate, config?)` and `confirm(config)` (supports `danger`, `okText`, `cancelText`, async `onOk`) returning `PiModalRef<R>` (`close(result?)`, `afterClosed`, `closed`, `result`); inject `PI_MODAL_DATA` for `config.data`.
 - **Inputs**: `open` (`model<boolean>(false)`), `title`, `width` (`'480px'`), `centered` (`true`), `closable` (`true`), `maskClosable` (`true`), `danger` (`false`), `showFooter` (`true`), `confirmText` (`'Confirm'`), `cancelText` (`'Cancel'`), `hint`, `headerTemplate`, `contentTemplate`, `footerTemplate`, aria labels
 - **Outputs**: `confirmed` (`void`), `cancelled` (`void`)
 
