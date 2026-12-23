@@ -1,10 +1,12 @@
 # Setup, Theme & Design Tokens
 
-## Package Matrix
+## Package Matrix (18 Packages, Angular 22+)
 
 Always install exact versions (`npm install -E`):
 
-| Package | Peer Dependencies | Install Command |
+### Core UI Packages (6)
+
+| Package | Peer Dependencies (`>=22.0.0`) | Install Command |
 | --- | --- | --- |
 | `@ng-pi/base` | `@angular/core`, `@angular/common` (`rxjs` optional) | `npm install -E @ng-pi/base` |
 | `@ng-pi/navigation` | `@ng-pi/base`, `@angular/aria` | `npm install -E @ng-pi/base @ng-pi/navigation` |
@@ -13,19 +15,62 @@ Always install exact versions (`npm install -E`):
 | `@ng-pi/feedback` | `@ng-pi/base` | `npm install -E @ng-pi/base @ng-pi/feedback` |
 | `@ng-pi/geo` | `@ng-pi/base`, `@ng-pi/data-entry`, `libphonenumber-js` | `npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo libphonenumber-js` |
 
+### Standalone Component Packages (11) & `@ng-pi/signal`
+
+| Package | Peer Dependencies (`>=22.0.0`) | CSS Export |
+| --- | --- | --- |
+| `@ng-pi/command` | `@ng-pi/base` | `@ng-pi/command/command.css` |
+| `@ng-pi/editor` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms`, `@angular/aria` | `@ng-pi/editor/editor.css` |
+| `@ng-pi/otp-input` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | `@ng-pi/otp-input/otp-input.css` |
+| `@ng-pi/rate` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | `@ng-pi/rate/rate.css` |
+| `@ng-pi/transfer` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | `@ng-pi/transfer/transfer.css` |
+| `@ng-pi/qr` | `@ng-pi/base` | `@ng-pi/qr/qr.css` |
+| `@ng-pi/calendar` | `@ng-pi/base` | `@ng-pi/calendar/calendar.css` |
+| `@ng-pi/schedule` | `@ng-pi/base` | `@ng-pi/schedule/schedule.css` |
+| `@ng-pi/tour` | `@ng-pi/base` | `@ng-pi/tour/tour.css` |
+| `@ng-pi/watermark` | `@ng-pi/base` | `@ng-pi/watermark/watermark.css` |
+| `@ng-pi/calculator` | `@ng-pi/base`, `@ng-pi/data-display`, `@ng-pi/data-entry`, `@ng-pi/feedback` | `@ng-pi/calculator/calculator.css` |
+| `@ng-pi/signal` | `@angular/core` (`>=22.0.0`) | — (headless state utilities) |
+
 ## Stylesheet Import Order
 
-In `src/styles.css`, import `@ng-pi/base/styles/theme.css` and `base.css` first, followed by only the category stylesheets your app uses—or import individual per-component CSS files (e.g. `@import "@ng-pi/data-entry/input.css";`) for minimal CSS weight:
+In `src/styles.css`, import `@ng-pi/base/styles/theme.css` (design tokens) and `@ng-pi/base/styles/base.css` (base primitives) first, followed by only the package stylesheets or individual per-component CSS files your app uses:
 
 ```css
 @import "@ng-pi/base/styles/theme.css";
 @import "@ng-pi/base/styles/base.css";
 
+/* Core package bundles */
 @import "@ng-pi/navigation/styles/navigation.css";
 @import "@ng-pi/data-entry/styles/data-entry.css";
 @import "@ng-pi/data-display/styles/data-display.css";
 @import "@ng-pi/feedback/styles/feedback.css";
 @import "@ng-pi/geo/styles/geo.css";
+
+/* Or per-component / standalone CSS */
+@import "@ng-pi/data-entry/input.css";
+@import "@ng-pi/editor/editor.css";
+@import "@ng-pi/command/command.css";
+```
+
+## `<pi-icon>` SVG Sprite Configuration
+
+Configure `providePiIcon()` in `app.config.ts` so `<pi-icon name="..." />` resolves symbols from your SVG sprite:
+
+```typescript
+import { providePiIcon } from '@ng-pi/base/icon';
+
+export const appConfig = {
+  providers: [
+    providePiIcon({
+      spriteUrl: '/assets/svg/sprite.svg', // default: '/assets/svg/sprite.svg'
+      spriteUrls: ['/assets/svg/sprite.svg'], // optional multiple sprites
+      symbolPrefix: '', // optional symbol ID prefix
+      defaultSize: 16,
+      preload: true, // injects <link rel="preload" as="fetch" crossorigin="anonymous">
+    }),
+  ],
+};
 ```
 
 ### Tailwind CSS v4 Bridge (Docs / Host Apps)

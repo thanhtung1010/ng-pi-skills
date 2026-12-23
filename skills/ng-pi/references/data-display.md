@@ -14,6 +14,11 @@
 - `PiCard` (`pi-card`) + directives `[piCardExtra]`, `[piCardCover]`, `[piCardFooter]`
 - **Inputs**: `title`, `extra`, `bordered` (`true`), `hoverable`, `size` (`'md' | 'sm'`)
 
+## Carousel (`@ng-pi/data-display/carousel`)
+
+- `PiCarousel` (`pi-carousel`) & `PiCarouselSlide` (`pi-carousel-slide`)
+- **Inputs**: `autoplay`, `autoplaySpeed` (`4000`), `pauseOnHover` (`true`), `arrows` (`true`), `dots` (`true`), `loop` (`true`), `swipeable` (`true`)
+
 ## Collapse (`@ng-pi/data-display/collapse`)
 
 - `PiCollapse` (`pi-collapse`): `activeKeys` (`model<readonly string[]>([])`), `accordion`, `ghost`, `animated` (`true`)
@@ -22,6 +27,12 @@
 ## Descriptions (`@ng-pi/data-display/descriptions`)
 
 - `PiDescriptions` (`pi-descriptions`): `title`, `items` (`readonly IPiDescriptionItem[]`), `bordered`, `column` (`1 | 2 | 3`), `layout` (`'horizontal' | 'vertical'`)
+
+## Image & Lightbox (`@ng-pi/data-display/image`)
+
+- `PiImage` (`pi-image`): `preview` (`true`), `placeholder` (`true`)
+- `PiImagePreviewGroup` (`pi-image-preview-group`): `infinite` (`true`)
+- `PiImageLightbox` (`pi-image-lightbox`): `infinite` (`true`)
 
 ## Pagination (`@ng-pi/data-display/pagination`)
 

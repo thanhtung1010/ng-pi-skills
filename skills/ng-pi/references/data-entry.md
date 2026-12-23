@@ -21,11 +21,7 @@ All form controls implement both `ControlValueAccessor` (compatible with `Reacti
 - **Class**: `PiTextareaComponent` (`pi-textarea`, `ControlValueAccessor`)
 - **Inputs**: `value` (`model<string>('')`), `placeholder`, `rows` (`4`), `disabled`, `readonly`, `invalid`, `maxLength`, `showCount`, `autoSize`, `resize` (`'none' | 'vertical' | 'both'`), `status` (`'default' | 'error'`), `inputId`, `ariaLabel`
 
-## Rich Text Editor (`@ng-pi/data-entry/editor`)
-
-- **Class**: `PiEditorComponent` (`pi-editor`, `ControlValueAccessor`)
-- **Inputs**: `value` (`model<string>('')`), `placeholder`, `disabled`, `readonly`, `invalid`, `minHeight` (`'160px'`), `maxHeight`, `status` (`'default' | 'error'`), `ariaLabel`, `sizeOptions` (`IPiEditorTextSizeOption[]`), toolbar labels
-- **Utilities**: `sanitizeEditorHtml(html, isBrowser)`, `PI_EDITOR_ALLOWED_TAGS`, `PI_EDITOR_ALLOWED_CLASSES`
+> **Note**: Rich Text Editor (`pi-editor`) moved to its own standalone package `@ng-pi/editor` in v2 (see [standalone-packages.md](./standalone-packages.md)).
 
 ## Input Number & Separator (`@ng-pi/data-entry/input-number`)
 
@@ -88,3 +84,12 @@ All form controls implement both `ControlValueAccessor` (compatible with `Reacti
 
 - `StepsComponent` (`pi-steps`): `current` (`model<number>(0)`), `direction` (`'horizontal' | 'vertical'`), `size` (`'sm' | 'md'`), `status` (`'wait' | 'process' | 'finish' | 'error'`), `clickable`, `animated` (`true`), `steps` (`ReadonlyArray<IStepItem>`)
 - `StepComponent` (`pi-step`): `title`, `description`, `icon`, `status`, `disabled`, `stepIndex`, `lastStep`, `form` (`AbstractControl | null`)
+
+## Additional Data Entry Components
+
+- **Cascader** (`@ng-pi/data-entry/cascader`, `PiCascader`, `pi-cascader`): `searchable`, `changeOnSelect`, `clearable` (`true`), `disabled`, `invalid`, `touched`, `required`
+- **Tree Select** (`@ng-pi/data-entry/tree-select`, `PiTreeSelect`, `pi-tree-select`): `multiple`, `checkable`, `checkStrictly`, `searchable`, `clearable` (`true`), `defaultExpandAll`, `disabled`, `invalid`, `touched`, `required`
+- **Date Range Picker** (`@ng-pi/data-entry/date-range-picker`, `PiDateRangePicker`, `pi-date-range-picker`): `clearable` (`true`), `disabled`, `invalid`, `touched`, `required`
+- **Mention** (`@ng-pi/data-entry/mention`, `PiMention`, `pi-mention` + `ng-template[piMentionOption]`): `multiline` (`true`), `rows` (`3`), `loading`, `disabled`, `readonly`, `invalid`, `touched`, `required`
+- **Tag Input** (`@ng-pi/data-entry/tag-input`, `PiTagInput`, `pi-tag-input`): `addOnBlur` (`true`), `allowDuplicates`, `clearable`, `disabled`, `readonly`, `invalid`, `touched`, `required`
+- **Color Picker** (`@ng-pi/data-entry/color-picker`, `PiColorPicker`, `pi-color-picker`): `showText` (`true`), `clearable`, `disabled`, `invalid`, `touched`, `required`

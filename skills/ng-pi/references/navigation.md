@@ -15,6 +15,12 @@
   - **Inputs**: `label`, `href`, `routerLink`, `icon`, `active`, `disabled`
   - **Outputs**: `itemClick` (`MouseEvent`)
 
+## Context Menu (`@ng-pi/navigation/context-menu`)
+
+- `PiContextMenuDirective` (`[piContextMenu]`):
+  - **Inputs**: `piContextMenu` (`readonly IPiContextMenuItem[]`, required), `piContextMenuDisabled` (`boolean`)
+- `PiContextMenu` (`pi-context-menu`) & `PiContextMenuService` (programmatic positioning)
+
 ## Dropdown (`@ng-pi/navigation/dropdown`)
 
 - **Class**: `PiDropdown` (`pi-dropdown`)
