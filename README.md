@@ -30,7 +30,7 @@ Copy `skills/ng-pi/` into your agent's skill directory:
 | --- | --- | --- |
 | `@ng-pi/base` | Core theme (`--pi-*`), a11y, overlay, layout, flex, grid, space, splitter, divider, typography, icon, button, loading, result, virtual-scroll | `@angular/core`, `@angular/common` (`>=22.0.0`) |
 | `@ng-pi/navigation` | Anchor, breadcrumb, context-menu, dropdown, float-button, menu, page-header, tabs | `@ng-pi/base`, `@angular/aria`, `@angular/core`, `@angular/common` |
-| `@ng-pi/data-entry` | Form, form-field, input, textarea, input-number, checkbox, radio, switch, select, cascader, tree-select, autocomplete, mention, tag-input, color-picker, date-picker, date-range-picker, time-picker, slider, upload, steps | `@ng-pi/base`, `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/aria` |
+| `@ng-pi/data-entry` | Form, form-field, input, textarea, input-number, currency, checkbox, radio, switch, select, cascader, tree-select, autocomplete, mention, tag-input, color-picker, date-picker, date-range-picker, time-picker, slider, upload, steps | `@ng-pi/base`, `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/aria` |
 | `@ng-pi/data-display` | Avatar, badge, card, carousel, collapse, descriptions, image, pagination, popover, segmented, statistic, table, tag, timeline, tooltip, tree, tree-svg | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/aria` |
 | `@ng-pi/feedback` | Alert, drawer, modal, message, notification, progress | `@ng-pi/base`, `@angular/core`, `@angular/common` |
 | `@ng-pi/geo` | Country select, nationality select, phone input, address, Vietnam 3-tier to 2-tier address converter | `@ng-pi/base`, `@ng-pi/data-entry`, `libphonenumber-js`, `@angular/aria`, `@angular/forms` |

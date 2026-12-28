@@ -31,6 +31,32 @@ All form controls implement both `ControlValueAccessor` (compatible with `Reacti
 - `PiNumberSeparatorDirective` (`input[piNumberSeparator]`, `ControlValueAccessor`): `piNumberSeparator` (`string | boolean`, default `','`), `decimalSeparator` (`'.'`)
 - `PiNumberSeparatorPipe` (`piNumberSeparator`) + utils (`formatNumberWithSeparator`, `stripNumberSeparator`, `sanitizeNumericText`)
 
+## Currency (`@ng-pi/data-entry/currency` & `@ng-pi/data-entry`)
+
+SSR-safe, `Intl.NumberFormat`-backed currency formatting, parsing, and input masking with built-in presets (`VND`, `USD`, `EUR`, `JPY`, `KRW`), bounded formatter caching, and IME composition safety.
+
+- **`providePiCurrency(config: PiCurrencyConfig)`**: App-wide default currency/locale provider (e.g. `{ currency: 'VND', locale: 'vi-VN' }` or `{ currency: 'USD', locale: 'en-US' }`).
+- **`PiCurrencyService`**: Injectable root service exposing `config` signal, `configure(config)`, `format(value, overrides?)`, and `parse(raw, overrides?)`.
+- **`PiCurrencyDirective`** (`input[piCurrency], pi-input[piCurrency]`, `ControlValueAccessor`):
+  - Keeps form control values as clean `number | null` while formatting the DOM input with locale separators and optional currency symbols, preserving caret position across thousand separators.
+  - **Inputs**: `currency` (`'VND' | 'USD' | 'EUR' | 'JPY' | 'KRW' | string`), `locale`, `precision` (`0` for `VND`/`JPY`/`KRW`, `2` for `USD`/`EUR`), `formatOn` (`'input' | 'blur'`, default `'input'`), `min`, `max`, `allowNegative` (`true`), `showSymbol` (`true`).
+- **`PiCurrencyPipe`** (`piCurrency`, pure): `{{ amount | piCurrency:'VND' }}` or compact `{{ amount | piCurrency:'USD':true }}`.
+- **Utilities & Constants**: `formatCurrencyValue(value, config?)`, `parseCurrencyValue(raw, config?)`, `PI_CURRENCY_PRESETS`, `PI_CURRENCY_DEFAULT_PRECISION`, `PI_CURRENCY_LOCALE_SEPARATORS`.
+
+```typescript
+// app.config.ts
+import { providePiCurrency } from '@ng-pi/data-entry/currency';
+
+export const appConfig = {
+  providers: [providePiCurrency({ currency: 'VND', locale: 'vi-VN' })],
+};
+
+// component template
+// <pi-input piCurrency currency="VND" [min]="10000" [max]="5000000" [formControl]="amountCtrl" />
+// <input type="text" piCurrency currency="USD" formatOn="blur" [formControl]="usdCtrl" />
+// <span>{{ 12500000 | piCurrency:'VND':true }}</span>
+```
+
 ## Checkbox (`@ng-pi/data-entry/checkbox`)
 
 - `PiCheckbox` (`pi-checkbox`, `ControlValueAccessor`): `checked` (`model<boolean>(false)`), `value`, `indeterminate`, `disabled`, `invalid`, `touched`, `status` (`'' | 'error'`), `size` (`'sm' | 'md'`), `description`, `name`, `inputId`, `ariaLabel`; output `touch`
