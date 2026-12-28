@@ -57,7 +57,7 @@ npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/
 npm install -E @ng-pi/signal
 ```
 
-- **`@ng-pi/signal/array`**: `arraySignal`, `ArraySignal`
+- **`@ng-pi/signal/array`**: `arraySignal`, `ArraySignal`, `PiArrayAtOptions` (`items`, `length`, `isEmpty`, `at(index, { clone? })` selector supporting negative & `Signal<number>` indices with default `Object.is` reference reads and opt-in `{ clone: true }` draft isolation, `filter`, `find`, `some`, `map`, `slice`, `push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`)
 - **`@ng-pi/signal/object`**: `objectSignal`, `ObjectSignal` (`size`, `keys`, `values`, `entries`, `select`, `compute`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`)
 
 ## 2. Stylesheet Setup, Theme & `<pi-icon>` Sprite
