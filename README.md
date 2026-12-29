@@ -2,7 +2,7 @@
 
 Official Agent Skill repository for [`@ng-pi/*`](https://github.com/thanhtung1010/ng-pi) — an Angular 22+ standalone, zoneless-ready UI and signal-state library (18 packages) built on a strict `4px` design system with CSS custom property tokens (`--pi-*`), signal-based inputs/outputs, and zero-Tailwind native nested CSS.
 
-Live documentation: [https://pi.tfe.id.vn](https://pi.tfe.id.vn)
+Live documentation: [https://ng-pi.tfe.id.vn](https://ng-pi.tfe.id.vn)
 
 ## Quick Install
 

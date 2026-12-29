@@ -11,7 +11,7 @@ description: >-
 
 `@ng-pi/*` is an Angular 22+ standalone, zoneless-ready UI and signal-state library built on a `4px` design system with semantic `--pi-*` CSS custom properties and signal-based APIs (`input()`, `output()`, `model()`, `signal()`, `computed()`).
 
-Live docs: `https://pi.tfe.id.vn`
+Live docs: `https://ng-pi.tfe.id.vn`
 
 ## 1. 18-Package Taxonomy & Exact Import Paths
 

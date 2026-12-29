@@ -38,8 +38,14 @@
 ## Menu (`@ng-pi/navigation/menu`)
 
 - **Class**: `PiMenu` (`pi-menu`)
-- **Inputs**: `items` (`readonly IPiMenuItem[]`), `mode` (`'vertical' | 'horizontal'`), `collapsed` (`boolean`), `selectedKey` (`model<string>('')`), `ariaLabel`
+- **Constants & Types**: `PI_MENU_MODES` (`'vertical' | 'horizontal' | 'inline'`), `PI_MENU_ITEM_TYPES` (`'item' | 'group' | 'divider'`), `IPiMenuItem` (`key`, `label`, `type?`, `icon?`, `badge?`, `href?`, `routerLink?`, `disabled?`, `children?`)
+- **Inputs**: `items` (`readonly IPiMenuItem[]`), `mode` (`PiMenuMode`, default `'vertical'`), `collapsed` (`boolean`), `selectedKey` (`model<string>('')`), `expandedKeys` (`model<readonly string[]>([])`), `ariaLabel`
 - **Outputs**: `itemSelect` (`IPiMenuItem`)
+- **Sidebar / Navigation Behavior**:
+  - Use `mode="inline"` for collapsible app sidebars with smooth submenu collapse transitions and hierarchical category groups (`type: 'group'`) or visual separators (`type: 'divider'`).
+  - Automatically expands any parent submenu whose child matches `selectedKey()`.
+  - When `collapsed` is `true`, submenus stay hidden, labels collapse cleanly with `title` tooltips, and clicking a parent emits `itemSelect` so callers can expand the sidebar or navigate.
+  - Supports `@angular/aria/menu` in `horizontal` mode and `createRovingKeyManager` keyboard navigation with typeahead across focusable items.
 
 ## Page Header (`@ng-pi/navigation/page-header`)
 
