@@ -24,9 +24,12 @@
 - `PiCollapse` (`pi-collapse`): `activeKeys` (`model<readonly string[]>([])`), `accordion`, `ghost`, `animated` (`true`)
 - `PiCollapsePanel` (`pi-collapse-panel`): `key` (required), `header` (required), `extra`, `icon`, `actionsTemplate`, `disabled`
 
-## Descriptions (`@ng-pi/data-display/descriptions`)
+## Descriptions (`@ng-pi/data-display/descriptions` & `@ng-pi/data-display`)
 
-- `PiDescriptions` (`pi-descriptions`): `title`, `items` (`readonly IPiDescriptionItem[]`), `bordered`, `column` (`1 | 2 | 3`), `layout` (`'horizontal' | 'vertical'`)
+- `PiDescriptionsComponent` / `PiDescriptions` (`pi-descriptions`) + `PiDescriptionsItemComponent` / `PiDescriptionsItem` (`pi-descriptions-item`) + `PiDescriptionsExtraDirective` (`[piDescriptionsExtra]`):
+  - **Inputs**: `title`, `items` (`readonly IPiDescriptionItem[]`), `bordered`, `column` (`number | { xs?, sm?, md?, lg?, xl? }`, default `2`), `layout` (`'horizontal' | 'vertical'`), `size` (`'sm' | 'md' | 'lg'`), `colon`
+  - **`pi-descriptions-item` Inputs**: `label`, `span` (`1`–`6`), `icon`, `iconPosition` (`'prefix' | 'suffix'`) — supports rich projected value content (tags, links, buttons) alongside or instead of `[items]`
+  - Supports both `Modern` and `Pixel` (`[data-theme-preset="pixel"]`) CSS token presets.
 
 ## Image & Lightbox (`@ng-pi/data-display/image`)
 
@@ -52,9 +55,11 @@
 
 ## Table (`@ng-pi/data-display/table`)
 
-- `PiTable` (`pi-table`) + template directives `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`):
-  - **Inputs**: `columns` (`readonly IPiTableColumn[]`: `{ key, title, sortable?, width?, fixed?: 'left' | 'right' }`), `data` (`readonly Record<string, unknown>[]`), `rowKey` (`'id'`), `selectable`, `selectedKeys` (`model<readonly string[]>([])`), `loading`, `serverSide`, `total`, `expandable`, `expandedKeys` (`model<readonly string[]>([])`), `stickyHeader`, `filters` (`model<IPiTableFilterState>({})`), `emptyText`, `totalPrefixText`, `totalSuffixText`, `page` (`model<number>(1)`), `pageSize` (`model<number>(10)`), `showPagination` (`true`), `sort`, `multiSort`, `sortState` (`model<readonly IPiTableSort[]>([])`)
-  - **Outputs**: `sortChange` (`readonly IPiTableSort[]`), `paginationChange` (`IPiTablePageEvent`), `filterChange` (`IPiTableFilterState`), `rowClick` (`Record<string, unknown>`)
+- Purely presentational `PiTable<T>` (`pi-table`) + template directives `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`):
+  - **Inputs**: `columns` (`readonly IPiTableColumn[]`: `{ key, title, sortable?, width?, fixed?: 'left' | 'right', resizable?, minWidth?, maxWidth? }`), `data` (`readonly T[]`), `rowKey` (`'id'`), `trackBy` (`keyof T | ((index: number, item: T) => unknown)` — preserves mounted `<tr>` DOM nodes and scroll position when appending infinite-scroll batches), `selectable`, `selectedKeys` (`model<readonly string[]>([])`), smart single `loading` (renders skeleton rows when `data().length === 0`; keeps mounted rows in place and appends a compact bottom spinner row when `data().length > 0`), `loadingMoreText` (`'Loading more...'`), `serverSide` (`false` slices/sorts/filters `[data]` internally; `true` renders `[data]` as-is for external API pagination, sorting, and infinite scroll), `total`, `expandable`, `expandedKeys` (`model<readonly string[]>([])`), `expandedRowKeys` (`model<readonly PI_TABLE_ROW_KEY[]>([])`), `expandRowByClick`, `stickyHeader`, `resizableColumns`, `virtualScroll`, `rowHeight`, `scrollHeight`, `filters` (`model<IPiTableFilterState>({})`), `emptyText`, `totalPrefixText`, `totalSuffixText`, `page` (`model<number>(1)` exposing `(pageChange)`), `pageSize` (`model<number>(10)`), `showPagination` (`true`), `sort`, `multiSort`, `sortState` (`model<readonly IPiTableSort[]>([])`)
+  - **Outputs**: `pageChange` (from `page` model), `paginationChange` (`IPiTablePageEvent`), `sortChange` (`readonly IPiTableSort[]`), `filterChange` (`IPiTableFilterState`), `loadMore` (`void` — SSR-safe `IntersectionObserver` sentinel at bottom of `<tbody>` emitting when `loading()` is `false`), `rowClick` (`T`), `expandChange` (`IPiTableExpandEvent<T>`), `columnResize` (`IPiTableColumnResizeEvent`)
+  - **Scroll Rule**: Resets `scrollTop = 0` strictly on page, sort, or filter changes — never automatically when `data()` updates.
+  - **Methods**: `setFilter(key, value)`, `exportCsv(options?)` (RFC 4180 CSV with UTF-8 BOM & formula sanitization).
 
 ## Tag (`@ng-pi/data-display/tag`)
 

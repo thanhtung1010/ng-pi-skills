@@ -28,7 +28,7 @@ npm install -E @ng-pi/geo libphonenumber-js
 - **`@ng-pi/base/*`**: `button`, `icon`, `typography`, `divider`, `flex`, `grid`, `layout`, `space`, `splitter`, `loading`, `result`, `overlay`, `a11y`, `theme`, `utils`, `virtual-scroll` (root `@ng-pi/base` exports `providePiTheme`, `PiThemeService`, `PI_VERSION`)
 - **`@ng-pi/navigation/*`**: `anchor`, `breadcrumb`, `context-menu`, `dropdown`, `float-button`, `menu`, `page-header`, `tabs`
 - **`@ng-pi/data-entry/*`**: `form`, `input`, `textarea`, `input-number`, `currency`, `checkbox`, `radio`, `switch`, `select`, `cascader`, `tree-select`, `autocomplete`, `mention`, `tag-input`, `color-picker`, `date-picker`, `date-range-picker`, `time-picker`, `slider`, `upload`, `steps` (root `@ng-pi/data-entry` also re-exports `PiCurrencyService`, `providePiCurrency`, `PiCurrencyDirective`, `PiCurrencyPipe`)
-- **`@ng-pi/data-display/*`**: `avatar`, `badge`, `card`, `carousel`, `collapse`, `descriptions`, `image`, `pagination`, `popover`, `segmented`, `statistic`, `table`, `tag`, `timeline`, `tooltip`, `tree`, `tree-svg`
+- **`@ng-pi/data-display/*`**: `avatar`, `badge`, `card`, `carousel`, `collapse`, `descriptions` (also re-exported from `@ng-pi/data-display`), `image`, `pagination`, `popover`, `segmented`, `statistic`, `table`, `tag`, `timeline`, `tooltip`, `tree`, `tree-svg`
 - **`@ng-pi/feedback/*`**: `alert`, `drawer`, `message`, `modal`, `notification`, `progress`
 - **`@ng-pi/geo/*`**: `address`, `country-select`, `nationality-select`, `phone-input`, `vn-address-converter` (root `@ng-pi/geo` exports `providePiGeo`, `PiGeoDataService`)
 

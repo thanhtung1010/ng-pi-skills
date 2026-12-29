@@ -106,7 +106,11 @@ export const appConfig = {
 };
 ```
 
-`PiThemeService` exposes signals (`mode`, `preset`, `resolvedTheme`, `isDark`) and methods (`setTheme(mode)`, `toggle()`, `setPreset(preset)`), setting `data-theme="light" | "dark"` and `data-theme-preset="modern" | "pixel"` on `document.documentElement`.
+`PiThemeService` exposes signals (`mode`, `preset`, `density`, `primaryColor`, `radius`, `resolvedTheme`, `isDark`) and methods (`setTheme(mode)`, `toggle()`, `setPreset(preset)`, `setDensity(density)`, `setPrimaryColor(hex)`, `setRadius(px)`, `updateTheme(update)`, `resetCustomTokens()`), setting `data-theme="light" | "dark"`, `data-theme-preset="modern" | "pixel"`, and `data-density="compact" | "comfortable"` on `document.documentElement`.
+
+Interactive docs tools:
+- **Theme Studio** (`https://ng-pi.tfe.id.vn/docs/theme-studio` and slide-over drawer): Switch `Modern`/`Pixel` presets, adjust `compact`/`default`/`comfortable` density, customize primary & surface colors and border radius live, and copy generated `--pi-*` CSS custom properties.
+- **Page Blocks** (`https://ng-pi.tfe.id.vn/docs/blocks`): Copy-paste multi-component Angular 22 templates for `Auth`, `Admin CRUD Table` (`[serverSide]="true"`, `[trackBy]`, `(loadMore)`, expandable `<pi-descriptions>` rows), and `Settings`.
 
 ## 4px Sizing & Control Heights
 
