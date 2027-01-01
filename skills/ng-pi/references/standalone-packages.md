@@ -52,11 +52,12 @@ All 10 standalone packages export directly from their root package (`@ng-pi/<pkg
 
 ## 7. Schedule (`@ng-pi/schedule`)
 
-- **Exports**: `PiSchedule`, `PiScheduleEventTemplate` (`ng-template[piScheduleEvent]`)
+- **Exports**: `PiSchedule`, `PiScheduleEventTemplate` (`ng-template[piScheduleEvent]`), `PI_DATE_VALUE_FORMAT`, `PiDateValueFormat`, `PiScheduleDateInput`
 - **Selector**: `pi-schedule`
 - **CSS**: `@import "@ng-pi/schedule/schedule.css";`
 - **Peer Deps**: `@ng-pi/base`
-- **Inputs**: `startHour` (`7`), `endHour` (`21`), `showCurrentTime` (`true`)
+- **Emitted Format**: Emits full ISO 8601 Date-Time strings with local timezone offset (`YYYY-MM-DDTHH:mm:ss±HH:mm`, e.g., `2027-01-02T09:00:00+07:00`) on `date`, `slotClick`, and `rangeChange` by default (`valueFormat="iso"`), or calendar `YYYY-MM-DD` when `valueFormat="date"`. Accepts `Date`, full ISO 8601 (`+07:00`, `Z`), and `YYYY-MM-DD` on `date` and event `start`/`end`.
+- **Inputs**: `events`, `view` (`model`, default `'week'`), `date` (`model<Date | string>`), `valueFormat` (`'iso' | 'date'`, default `'iso'`), `startHour` (`7`), `endHour` (`21`), `slotDuration` (`60`), `firstDayOfWeek` (`1`), `showCurrentTime` (`true`), `height` (`'640px'`)
 
 ## 8. Tour (`@ng-pi/tour`)
 
