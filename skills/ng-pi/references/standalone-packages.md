@@ -1,6 +1,6 @@
-# Standalone Component Packages (11)
+# Standalone Component Packages (10)
 
-All 11 standalone packages export directly from their root package (`@ng-pi/<pkg>`) and ship their own stylesheet (`@ng-pi/<pkg>/<pkg>.css` or `@ng-pi/<pkg>/styles/<pkg>.css`). Install with `npm install -E`.
+All 10 standalone packages export directly from their root package (`@ng-pi/<pkg>`) and ship their own stylesheet (`@ng-pi/<pkg>/<pkg>.css` or `@ng-pi/<pkg>/styles/<pkg>.css`). Install with `npm install -E`.
 
 ## 1. Command Palette (`@ng-pi/command`)
 
@@ -50,15 +50,7 @@ All 11 standalone packages export directly from their root package (`@ng-pi/<pkg
 - **Peer Deps**: `@ng-pi/base`
 - **Inputs**: `value` (required `string`), `size` (`160`), `iconSize` (`36`), `bordered` (`true`)
 
-## 7. Calendar (`@ng-pi/calendar`)
-
-- **Exports**: `PiCalendar`, `PiCalendarDateCellDirective` (`ng-template[piCalendarDateCell]`), `PiCalendarMonthCellDirective` (`ng-template[piCalendarMonthCell]`)
-- **Selector**: `pi-calendar`
-- **CSS**: `@import "@ng-pi/calendar/calendar.css";`
-- **Peer Deps**: `@ng-pi/base`
-- **Inputs**: `fullscreen` (`true`), `showHeader` (`true`), `showTodayButton` (`true`)
-
-## 8. Schedule (`@ng-pi/schedule`)
+## 7. Schedule (`@ng-pi/schedule`)
 
 - **Exports**: `PiSchedule`, `PiScheduleEventTemplate` (`ng-template[piScheduleEvent]`)
 - **Selector**: `pi-schedule`
@@ -66,7 +58,7 @@ All 11 standalone packages export directly from their root package (`@ng-pi/<pkg
 - **Peer Deps**: `@ng-pi/base`
 - **Inputs**: `startHour` (`7`), `endHour` (`21`), `showCurrentTime` (`true`)
 
-## 9. Tour (`@ng-pi/tour`)
+## 8. Tour (`@ng-pi/tour`)
 
 - **Exports**: `PiTour`
 - **Selector**: `pi-tour`

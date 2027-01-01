@@ -2,7 +2,7 @@
 name: ng-pi
 description: >-
   Use whenever building, styling, or refactoring Angular 22+ UI or signal state
-  with @ng-pi/* (6 core UI packages, 11 standalone component packages, and
+  with @ng-pi/* (6 core UI packages, 10 standalone component packages, and
   @ng-pi/signal), pi-* selectors, or --pi-* design tokens. Do not trigger for
   unrelated Angular Material, NG-ZORRO, or Tailwind-only tasks.
 ---
@@ -13,7 +13,7 @@ description: >-
 
 Live docs: `https://ng-pi.tfe.id.vn`
 
-## 1. 18-Package Taxonomy & Exact Import Paths
+## 1. 17-Package Taxonomy & Exact Import Paths
 
 Install exact versions (`-E` / `--save-exact`) only for the packages your app uses:
 
@@ -32,11 +32,11 @@ npm install -E @ng-pi/geo libphonenumber-js
 - **`@ng-pi/feedback/*`**: `alert`, `drawer`, `message`, `modal`, `notification`, `progress`
 - **`@ng-pi/geo/*`**: `address`, `country-select`, `nationality-select`, `phone-input`, `vn-address-converter` (root `@ng-pi/geo` exports `providePiGeo`, `PiGeoDataService`)
 
-### Standalone Component Packages (11) — Root Exports (`@ng-pi/<pkg>`)
+### Standalone Component Packages (10) — Root Exports (`@ng-pi/<pkg>`)
 
 ```bash
 npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer \
-  @ng-pi/qr @ng-pi/calendar @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
+  @ng-pi/qr @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
 ```
 
 - `@ng-pi/command` (`pi-command`, `PiCommandService`)
@@ -45,7 +45,6 @@ npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/
 - `@ng-pi/rate` (`pi-rate`)
 - `@ng-pi/transfer` (`pi-transfer`)
 - `@ng-pi/qr` (`pi-qr`)
-- `@ng-pi/calendar` (`pi-calendar`)
 - `@ng-pi/schedule` (`pi-schedule`)
 - `@ng-pi/tour` (`pi-tour`)
 - `@ng-pi/watermark` (`pi-watermark`)
@@ -117,13 +116,13 @@ Load only the reference file(s) needed for the current task:
 
 | Reference | Contents |
 | --- | --- |
-| [setup-and-theme.md](./references/setup-and-theme.md) | 18-package matrix, CSS imports, `<pi-icon>` sprite config, Tailwind v4 bridge, `--pi-*` tokens, dark mode, `4px` sizing & typography scale |
+| [setup-and-theme.md](./references/setup-and-theme.md) | 17-package matrix, CSS imports, `<pi-icon>` sprite config, Tailwind v4 bridge, `--pi-*` tokens, dark mode, `4px` sizing & typography scale |
 | [base.md](./references/base.md) | `PiThemeService`, `providePiTheme`, `providePiIcon`, `pi-icon`, `pi-button`, `pi-typography`, `pi-divider`, `pi-flex`, `pi-row`/`pi-col`, `pi-layout`, `pi-space`, `pi-splitter`, `pi-spin`/`pi-skeleton`/`pi-loading-bar`, `pi-result` |
 | [navigation.md](./references/navigation.md) | `pi-anchor`, `pi-breadcrumb`, `pi-context-menu`/`[piContextMenu]`, `pi-dropdown`, `pi-float-button`, `pi-menu`, `pi-page-header`, `pi-tabs` |
 | [data-entry.md](./references/data-entry.md) | `pi-form`/`pi-form-field`, `pi-input`, `pi-textarea`, `pi-input-number`, `piNumberSeparator`, `pi-checkbox`, `pi-radio`, `pi-switch`, `pi-select`, `pi-cascader`, `pi-tree-select`, `pi-date-picker`, `pi-date-range-picker`, `pi-time-picker`, `pi-upload`, `pi-slider`, `pi-autocomplete`, `pi-mention`, `pi-tag-input`, `pi-color-picker`, `pi-steps` |
 | [data-display.md](./references/data-display.md) | `pi-avatar`, `pi-badge`, `pi-card`, `pi-carousel`, `pi-collapse`, `pi-descriptions`, `pi-image`, `pi-pagination`, `pi-popover`, `pi-segmented`, `pi-statistic`, `pi-table`, `pi-tag`, `pi-timeline`, `pi-tooltip`/`[piTooltip]`, `pi-tree`, `pi-tree-svg` |
 | [feedback.md](./references/feedback.md) | `pi-alert`, `pi-drawer`/`PiDrawerService`, `pi-modal`/`PiModalService`, `PiMessageService`/`pi-message-container`, `PiNotificationService`/`pi-notification-container`, `pi-progress` |
 | [geo.md](./references/geo.md) | `providePiGeo`, `PiGeoDataService`, `pi-address`, `pi-country-select`, `pi-nationality-select`, `pi-phone-input`, `pi-vn-address-converter` |
-| [standalone-packages.md](./references/standalone-packages.md) | All 11 standalone packages (`@ng-pi/command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`) |
+| [standalone-packages.md](./references/standalone-packages.md) | All 10 standalone packages (`@ng-pi/command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `schedule`, `tour`, `watermark`, `calculator`) |
 | [signal.md](./references/signal.md) | `@ng-pi/signal`, `@ng-pi/signal/array` (`arraySignal`, `ArraySignal`), and `@ng-pi/signal/object` (`objectSignal`, `ObjectSignal`) |
 | [quickstart.md](./example-prompts/quickstart.md) | Copy-pasteable example prompts for Angular 22+ forms, tables, layouts, geo, standalone widgets, and `@ng-pi/signal` |

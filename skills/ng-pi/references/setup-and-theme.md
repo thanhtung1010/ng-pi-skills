@@ -1,6 +1,6 @@
 # Setup, Theme & Design Tokens
 
-## Package Matrix (18 Packages, Angular 22+)
+## Package Matrix (17 Packages, Angular 22+)
 
 Always install exact versions (`npm install -E`):
 
@@ -15,7 +15,7 @@ Always install exact versions (`npm install -E`):
 | `@ng-pi/feedback` | `@ng-pi/base` | `npm install -E @ng-pi/base @ng-pi/feedback` |
 | `@ng-pi/geo` | `@ng-pi/base`, `@ng-pi/data-entry`, `libphonenumber-js` | `npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo libphonenumber-js` |
 
-### Standalone Component Packages (11) & `@ng-pi/signal`
+### Standalone Component Packages (10) & `@ng-pi/signal`
 
 | Package | Peer Dependencies (`>=22.0.0`) | CSS Export |
 | --- | --- | --- |
@@ -25,7 +25,6 @@ Always install exact versions (`npm install -E`):
 | `@ng-pi/rate` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | `@ng-pi/rate/rate.css` |
 | `@ng-pi/transfer` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | `@ng-pi/transfer/transfer.css` |
 | `@ng-pi/qr` | `@ng-pi/base` | `@ng-pi/qr/qr.css` |
-| `@ng-pi/calendar` | `@ng-pi/base` | `@ng-pi/calendar/calendar.css` |
 | `@ng-pi/schedule` | `@ng-pi/base` | `@ng-pi/schedule/schedule.css` |
 | `@ng-pi/tour` | `@ng-pi/base` | `@ng-pi/tour/tour.css` |
 | `@ng-pi/watermark` | `@ng-pi/base` | `@ng-pi/watermark/watermark.css` |

@@ -1,6 +1,6 @@
 # `@ng-pi/data-entry` Reference
 
-All form controls implement both `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`), using signal `model()` / `input()` and unified `sm` (`32px`), `md` (`36px`, default), `lg` (`40px`) heights.
+All form controls implement both `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`), using signal `model()` / `input()` and unified explicit `sm` (`32px`), `md` (`40px`, default), `lg` (`44px`) heights (`box-sizing: border-box` via `--pi-control-height-*` tokens).
 
 ## Form & Form Field (`@ng-pi/data-entry/form`)
 
@@ -75,8 +75,9 @@ export const appConfig = {
 ## Select (`@ng-pi/data-entry/select`)
 
 - **Class**: `PiSelect` (`pi-select`, `ControlValueAccessor` + `FormValueControl`)
-- **Inputs**: `options` (`readonly IPiSelectOption[]` with optional `group`), `value` (`model`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `multiple`, `searchable`, `clearable`, `loading`, `optionTemplate`, `tagTemplate`, `status`, `disabled`, `invalid`
+- **Inputs**: `options` (`readonly IPiSelectOption[]` with optional `group`, `searchText`, `data`), `value` (`model`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `multiple`, `searchable`, `clearable`, `loading`, `panelMinWidth`, `panelAnchor` (`HTMLElement | null`, aligns dropdown panel width & position to an outer wrapper such as `PiPhoneInput`), `ariaLabel`, `filterFn`, `optionTemplate`, `valueTemplate`, `tagTemplate`, `status`, `disabled`, `invalid`
 - **Outputs**: `searchChange`, `touch`
+- Dropdown panels match `100%` of the anchor/trigger width (`box-sizing: border-box`) and render roomy option rows (`min-height: 40px`, `padding: 10px 12px`).
 
 ## Date Picker (`@ng-pi/data-entry/date-picker`)
 
@@ -114,8 +115,8 @@ export const appConfig = {
 ## Additional Data Entry Components
 
 - **Cascader** (`@ng-pi/data-entry/cascader`, `PiCascader`, `pi-cascader`): `searchable`, `changeOnSelect`, `clearable` (`true`), `disabled`, `invalid`, `touched`, `required`
-- **Tree Select** (`@ng-pi/data-entry/tree-select`, `PiTreeSelect`, `pi-tree-select`): `multiple`, `checkable`, `checkStrictly`, `searchable`, `clearable` (`true`), `defaultExpandAll`, `disabled`, `invalid`, `touched`, `required`
-- **Date Range Picker** (`@ng-pi/data-entry/date-range-picker`, `PiDateRangePicker`, `pi-date-range-picker`): `clearable` (`true`), `disabled`, `invalid`, `touched`, `required`
+- **Tree Select** (`@ng-pi/data-entry/tree-select`, `PiTreeSelect`, `pi-tree-select`): `multiple`, `checkable`, `checkStrictly`, `allowSelectParent` (`false`; parent click toggles expand/collapse by default), `searchable`, `clearable` (`true`), `defaultExpandAll`, `disabled`, `invalid`, `touched`, `required`
+- **Date Range Picker** (`@ng-pi/data-entry/date-range-picker`, `PiDateRangePicker`, `pi-date-range-picker`): editable start & end inputs with validation, decoupled left/right calendar month/year navigation, auto-close when range completion finishes (stays open after first date) and immediate outside-click dismissal, single horizontal row across breakpoints (`2` calendar icons `>= 768px`, `1` right-side calendar icon `< 768px`); inputs `value`, `startPlaceholder`, `endPlaceholder`, `separator`, `size`, `status`, `clearable` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets`, `disabled`, `invalid`, `touched`, `required`
 - **Mention** (`@ng-pi/data-entry/mention`, `PiMention`, `pi-mention` + `ng-template[piMentionOption]`): `multiline` (`true`), `rows` (`3`), `loading`, `disabled`, `readonly`, `invalid`, `touched`, `required`
 - **Tag Input** (`@ng-pi/data-entry/tag-input`, `PiTagInput`, `pi-tag-input`): `addOnBlur` (`true`), `allowDuplicates`, `clearable`, `disabled`, `readonly`, `invalid`, `touched`, `required`
 - **Color Picker** (`@ng-pi/data-entry/color-picker`, `PiColorPicker`, `pi-color-picker`): `showText` (`true`), `clearable`, `disabled`, `invalid`, `touched`, `required`

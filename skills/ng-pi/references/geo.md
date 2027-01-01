@@ -27,19 +27,19 @@ Root `@ng-pi/geo` also exports `PI_GEO_CONFIG`, `PiGeoDataService`, `PI_COUNTRIE
 
 ## Country Select (`@ng-pi/geo/country-select`)
 
-- **Class**: `PiCountrySelect` (`pi-country-select`, `ControlValueAccessor`)
-- **Inputs**: `value` (`model<string | null>(null)`), `locale` (`'en' | 'vi'`), `showFlag` (`true`), `showDialCode` (`false`), `preferredCountries` (`['VN', 'SG']`), `countries`, `disabled`, `clearable`, `status` (`'default' | 'error' | 'warning'`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`
+- **Class**: `PiCountrySelect` (`pi-country-select`, `ControlValueAccessor` + `FormValueControl`, reuses `<pi-select>` with full host-width dropdown alignment and inherited `40px` / `10px 12px` option rows)
+- **Inputs**: `value` (`model<string | null>(null)`), `locale` (`'en' | 'vi'`), `showFlag` (`true`), `showDialCode` (`false`), `preferredCountries` (`['VN', 'SG']`), `countries`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `disabled`, `clearable`, `status` (`'default' | 'error' | 'warning'`), `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`
 
 ## Nationality Select (`@ng-pi/geo/nationality-select`)
 
-- **Class**: `PiNationalitySelect` (`pi-nationality-select`, `ControlValueAccessor`)
-- **Inputs**: `value` (`model<string | null>(null)`), `locale` (`'en' | 'vi'`), `codeField` (`'code' | 'alpha3'`), `showFlag` (`true`), `preferredCountries` (`['VN', 'SG']`), `countries`, `nationalities`, `disabled`, `clearable`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`
+- **Class**: `PiNationalitySelect` (`pi-nationality-select`, `ControlValueAccessor` + `FormValueControl`, reuses `<pi-select>` with full host-width dropdown alignment and inherited `40px` / `10px 12px` option rows)
+- **Inputs**: `value` (`model<string | null>(null)`), `locale` (`'en' | 'vi'`), `codeField` (`'code' | 'alpha3'`), `showFlag` (`true`), `preferredCountries` (`['VN', 'SG']`), `countries`, `nationalities`, `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `disabled`, `clearable`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`, `clearAriaLabel`
 
 ## Phone Input (`@ng-pi/geo/phone-input`)
 
-- **Class**: `PiPhoneInput` (`pi-phone-input`, `ControlValueAccessor`)
-- **Inputs**: `defaultCountry` (`'VN'`), `locale` (`'en' | 'vi'`), `preferredCountries` (`['VN', 'SG']`), `countries`, `showFlag` (`true`), `disabled`, `readonly`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`, `countryButtonAriaLabel`
-- **Outputs**: `phoneMetaChange` (`PiPhoneValue`: `{ e164, nationalNumber, internationalNumber, country, dialCode, isValid, isPossible }`), `countryChange` (`string`)
+- **Class**: `PiPhoneInput` (`pi-phone-input`, `ControlValueAccessor` + `FormValueControl`, reuses `<pi-select [panelAnchor]="wrapperRef">` so the country dropdown matches `100%` of the full `<pi-phone-input>` field width from left edge to right edge)
+- **Inputs**: `value` (`model<string>('')`), `defaultCountry` (`'VN'`), `locale` (`'en' | 'vi'`), `preferredCountries` (`['VN', 'SG']`), `countries`, `showFlag` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `disabled`, `readonly`, `status`, `placeholder`, `searchPlaceholder`, `emptyText`, `countryButtonAriaLabel`
+- **Outputs**: `phoneMetaChange` (`PiPhoneValue`: `{ e164, nationalNumber, internationalNumber, country, dialCode, isValid, isPossible }`), `countryChange` (`string`), `touch`
 
 ## Address (`@ng-pi/geo/address`)
 
@@ -50,6 +50,7 @@ Root `@ng-pi/geo` also exports `PI_GEO_CONFIG`, `PiGeoDataService`, `PI_COUNTRIE
 ## VN Address Converter (`@ng-pi/geo/vn-address-converter`)
 
 - **Class**: `PiVnAddressConverter` (`pi-vn-address-converter`)
-- Converts legacy Vietnam 3-tier addresses (Province -> District -> Ward) to the new 2-tier administrative units (Province -> Ward).
-- **Inputs**: `disabled`, `showStreet` (`true`), `showApplyButton` (`true`), customizable labels/placeholders
+- Side-by-side two-column converter mapping legacy Vietnam 3-tier addresses (Province, District, Ward, Street) on the left to readonly Post-2025 2-tier administrative units (Province, merged Ward, Street, formatted summary + Copy) on the right with center mapping arrows (`Province → Province`, `District + Ward → Ward`, `Street → Street`; stacks with downward `↓` indicators below `768px`).
+- **Apply & Loading Flow**: The left-column `Apply` button is enabled once at least `oldProvinceCode` and `oldDistrictCode` are selected; clicking `Apply` runs a brief smooth loading transition (button spinner + `@ng-pi/base` fade overlay on the result panel) before revealing the converted readonly result.
+- **Inputs / Models**: `oldProvinceCode` (`model<string | null>`), `oldDistrictCode` (`model<string | null>`), `oldWardCode` (`model<string | null>`), `street` (`model<string>`), `showDefaultResult` (`false`; when `false`, right readonly fields stay empty until `Apply` is clicked; when `true`, pre-populated selections convert on initial load), `disabled`, `showStreet` (`true`), `showApplyButton` (`true`), customizable labels/placeholders (`sourceTitle`, `resultTitle`, `oldProvinceLabel`, `oldDistrictLabel`, `oldWardLabel`, `newProvinceLabel`, `newWardLabel`, `streetLabel`, `applyButtonText`, etc.)
 - **Outputs**: `converted` (`PiVnConvertResult`), `applied` (`PiAddressValue`)
