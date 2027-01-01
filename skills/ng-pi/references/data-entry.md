@@ -1,6 +1,6 @@
 # `@ng-pi/data-entry` Reference
 
-All form controls implement both `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`), using signal `model()` / `input()` and unified explicit `sm` (`32px`), `md` (`40px`, default), `lg` (`44px`) heights (`box-sizing: border-box` via `--pi-control-height-*` tokens).
+All form controls implement both `ControlValueAccessor` (compatible with `ReactiveFormsModule` and `FormsModule`) and Angular Signal Forms (`[formField]` via `FormValueControl` / `FormCheckboxControl`), using signal `model()` / `input()` and unified locked `sm` (`32px`), `md` (`40px`, default — exact `height: 40px; min-height: 40px; max-height: 40px; box-sizing: border-box;` on single-line controls, with `height: auto; min-height: 40px;` only when multi-value `select[multiple]` / `tree-select[multiple]` / `tag-input` wraps), `lg` (`44px`) heights via `--pi-control-height-*` tokens.
 
 ## Form & Form Field (`@ng-pi/data-entry/form`)
 
@@ -26,7 +26,7 @@ All form controls implement both `ControlValueAccessor` (compatible with `Reacti
 ## Input Number & Separator (`@ng-pi/data-entry/input-number`)
 
 - `PiInputNumber` (`pi-input-number`, `ControlValueAccessor`):
-  - **Inputs**: `value` (`model<number | null>(null)`), `size` (`'sm' | 'md' | 'lg'`, default `'lg'`), `min`, `max`, `step` (`1`), `precision`, `disabled`, `readonly`, `invalid`, `status` (`'default' | 'error'`), `placeholder`, `prefix`, `suffix`, `controlsMode` (`'stacked' | 'split' | 'none'`), `separator` (`boolean | string`), `decimalSeparator` (`'.'`), `name`, `inputId`, aria labels
+  - **Inputs**: `value` (`model<number | null>(null)`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `min`, `max`, `step` (`1`), `precision`, `disabled`, `readonly`, `invalid`, `status` (`'default' | 'error'`), `placeholder`, `prefix`, `suffix`, `controlsMode` (`'stacked' | 'split' | 'none'`), `separator` (`boolean | string`), `decimalSeparator` (`'.'`), `name`, `inputId`, aria labels
   - **Outputs**: `touch`
 - `PiNumberSeparatorDirective` (`input[piNumberSeparator]`, `ControlValueAccessor`): `piNumberSeparator` (`string | boolean`, default `','`), `decimalSeparator` (`'.'`)
 - `PiNumberSeparatorPipe` (`piNumberSeparator`) + utils (`formatNumberWithSeparator`, `stripNumberSeparator`, `sanitizeNumericText`)
@@ -82,12 +82,12 @@ export const appConfig = {
 ## Date Picker (`@ng-pi/data-entry/date-picker`)
 
 - **Class**: `PiDatePicker` (`pi-date-picker`, `ControlValueAccessor` + `FormValueControl`)
-- **Inputs**: `mode` (`'single' | 'range'`), `value` (`model`), `placeholder`, `format` (`'YYYY-MM-DD'`), `allowInput` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets` (`readonly IPiDatePreset[]`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `weekdays`, `months`, aria labels
+- **Inputs**: `mode` (`'single' | 'range'`), `value` (`model`), `placeholder` (default `'YYYY-MM-DD'`), `format` (`'YYYY-MM-DD'`), `allowInput` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets` (`readonly IPiDatePreset[]`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `weekdays`, `months`, aria labels
 
 ## Time Picker (`@ng-pi/data-entry/time-picker`)
 
 - **Class**: `PiTimePicker` (`pi-time-picker`, `ControlValueAccessor` + `FormValueControl`)
-- **Inputs**: `value` (`model<string | null>(null)`), `placeholder`, `use12Hours`, `allowInput` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `nowText`, `okText`, `toggleAriaLabel`
+- **Inputs**: `value` (`model<string | null>(null)`), `placeholder` (default `'HH:mm'`), `use12Hours`, `allowInput` (`true`), `size` (`'sm' | 'md' | 'lg'`, default `'md'`), `status`, `invalid`, `disabled`, `nowText`, `okText`, `toggleAriaLabel`
 
 ## Upload (`@ng-pi/data-entry/upload`)
 
@@ -116,7 +116,7 @@ export const appConfig = {
 
 - **Cascader** (`@ng-pi/data-entry/cascader`, `PiCascader`, `pi-cascader`): `searchable`, `changeOnSelect`, `clearable` (`true`), `disabled`, `invalid`, `touched`, `required`
 - **Tree Select** (`@ng-pi/data-entry/tree-select`, `PiTreeSelect`, `pi-tree-select`): `multiple`, `checkable`, `checkStrictly`, `allowSelectParent` (`false`; parent click toggles expand/collapse by default), `searchable`, `clearable` (`true`), `defaultExpandAll`, `disabled`, `invalid`, `touched`, `required`
-- **Date Range Picker** (`@ng-pi/data-entry/date-range-picker`, `PiDateRangePicker`, `pi-date-range-picker`): editable start & end inputs with validation, decoupled left/right calendar month/year navigation, auto-close when range completion finishes (stays open after first date) and immediate outside-click dismissal, single horizontal row across breakpoints (`2` calendar icons `>= 768px`, `1` right-side calendar icon `< 768px`); inputs `value`, `startPlaceholder`, `endPlaceholder`, `separator`, `size`, `status`, `clearable` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets`, `disabled`, `invalid`, `touched`, `required`
+- **Date Range Picker** (`@ng-pi/data-entry/date-range-picker`, `PiDateRangePicker`, `pi-date-range-picker`): ISO `YYYY-MM-DD` start & end inputs (`editable` default `true`, set `[editable]="false"` for readonly select-only without mobile keyboard popup), `<pi-icon name="arrow-right" />` separator (`separatorIcon` default `'arrow-right'`, backward-compatible optional `separator` text override), decoupled left/right calendar month/year navigation, auto-close when range completion finishes (stays open after first date) and immediate outside-click dismissal, single horizontal row across breakpoints (`2` calendar icons `>= 768px`, `1` leading left-side calendar icon `< 768px`); inputs `value`, `startPlaceholder` (`'YYYY-MM-DD'`), `endPlaceholder` (`'YYYY-MM-DD'`), `editable` (`true`), `separatorIcon` (`'arrow-right'`), `separator` (`null`), `size`, `status`, `clearable` (`true`), `minDate`, `maxDate`, `disabledDate`, `presets`, `disabled`, `invalid`, `touched`, `required`
 - **Mention** (`@ng-pi/data-entry/mention`, `PiMention`, `pi-mention` + `ng-template[piMentionOption]`): `multiline` (`true`), `rows` (`3`), `loading`, `disabled`, `readonly`, `invalid`, `touched`, `required`
 - **Tag Input** (`@ng-pi/data-entry/tag-input`, `PiTagInput`, `pi-tag-input`): `addOnBlur` (`true`), `allowDuplicates`, `clearable`, `disabled`, `readonly`, `invalid`, `touched`, `required`
 - **Color Picker** (`@ng-pi/data-entry/color-picker`, `PiColorPicker`, `pi-color-picker`): `showText` (`true`), `clearable`, `disabled`, `invalid`, `touched`, `required`

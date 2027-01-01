@@ -8,7 +8,7 @@ Root entry (`@ng-pi/base`) exports `PI_VERSION`, `PI_THEME_CONFIG`, `PiThemeServ
 - **Selector**: `button[pi-button], a[pi-button]`
 - **Inputs**:
   - `variant`: `'primary' | 'default' | 'dashed' | 'text' | 'link'` (default `'default'`)
-  - `size`: `'sm' | 'md' | 'lg'` (default `'md'`)
+  - `size`: `'sm' | 'md' | 'lg'` (default `'md'`; heights: `sm` `32px`, `md` `36px`, `lg` `40px`, strictly capped at max `40px` across densities)
   - `shape`: `'default' | 'circle' | 'round'` (default `'default'`)
   - `danger`, `ghost`, `block`, `loading`, `disabled`: boolean attributes (default `false`)
   - `icon`: `string | undefined`
