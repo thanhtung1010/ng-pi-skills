@@ -24,8 +24,15 @@
 ## Dropdown (`@ng-pi/navigation/dropdown`)
 
 - **Class**: `PiDropdown` (`pi-dropdown`)
+- **Types**: `IPiDropdownItem` (`key`, `label`, `icon?`, `shortcut?`, `disabled?`, `danger?`, `dividerBefore?`, `children?: readonly IPiDropdownItem[]`)
 - **Inputs**: `items` (`readonly IPiDropdownItem[]`), `placement` (`PI_OVERLAY_PLACEMENT`, default `'bottom-start'`), `open` (`model<boolean>(false)`)
 - **Outputs**: `itemSelect` (`IPiDropdownItem`)
+- **Cascading Submenus**:
+  - Populate `children` on any `IPiDropdownItem` to nest arbitrary cascading submenu levels with a trailing `chevron-right` icon, `aria-haspopup="menu"`, and `aria-expanded`.
+  - Hovering an enabled parent opens its submenu with a `120ms` hover-intent timer (preserving diagonal cursor movement into the child panel); clicking toggles the submenu without closing the root dropdown or emitting `itemSelect`.
+  - Disabled parents (`disabled: true` + `children`) render disabled with the trailing chevron visible and ignore hover, click, and keyboard expansion.
+  - Submenu panels open beside the parent row (`left: calc(100% + 4px); top: -4px;`), flip left (`right: calc(100% + 4px)`) on viewport overflow, and fall back below on narrow mobile viewports.
+  - Supports `ArrowRight` to open and enter a submenu, `ArrowLeft` / `Escape` to close the active submenu level, and `Enter` / click on an enabled leaf item to emit `itemSelect` and close the entire dropdown tree.
 
 ## Float Button (`@ng-pi/navigation/float-button`)
 
